@@ -1,6 +1,6 @@
 # k-async-oneshot
 
-K0154 · 单次回复通道 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0154 · 单次回复通道 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 单次回复通道状态机(pending/resolved/consumed/cancelled)，严格保证至多一次交付、取消后拒收与至多一次消费。
 
@@ -11,7 +11,7 @@ K0154 · 单次回复通道 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import async_oneshot;`：
 
 ```sh
-k add kense-labs/k-async-oneshot --version "^0.1.0"
+k add kense-labs/k-async-oneshot --version "^0.1.1"
 k lock
 k audit
 ```
