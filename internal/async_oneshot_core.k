@@ -1,4 +1,4 @@
-namespace core;
+namespace async_oneshot_core;
 import std;
 
 fn is_terminal(state: i64) -> bool {

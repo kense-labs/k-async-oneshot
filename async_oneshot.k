@@ -1,6 +1,6 @@
 namespace async_oneshot;
 import std;
-import .internal.core;
+import .internal.async_oneshot_core;
 
 struct Oneshot {
     // 0=pending, 1=resolved, 2=consumed, 3=cancelled
@@ -30,7 +30,7 @@ fn take_value(ch: Oneshot&, out: i64&) -> i64 {
 }
 
 fn cancel_once(ch: Oneshot&) -> i64 {
-    if core::is_terminal(ch.state) { return 1; }
+    if async_oneshot_core::is_terminal(ch.state) { return 1; }
     ch.state = 3;
     return 0;
 }
