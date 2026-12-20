@@ -20,5 +20,9 @@ fn main() {
     var ch3 = async_oneshot::Oneshot { .. };
     assert(async_oneshot::take_value(ch3, v) == 2);
     assert(async_oneshot::resolve_once(ch3, -5) == 0 && async_oneshot::take_value(ch3, v) == 0 && v == -5);
+
+    // 04: diagnostic coverage for empty / ok states
+    assert(async_oneshot::oneshot_diagnostic(0) == "ok");
+    assert(async_oneshot::oneshot_diagnostic(2) == "no value ready to consume");
     print("E2E OK");
 }
