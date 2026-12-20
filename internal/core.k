@@ -1,0 +1,6 @@
+namespace core;
+import std;
+
+fn is_terminal(state: i64) -> bool {
+    return state == 2 || state == 3;
+}

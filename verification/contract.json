@@ -1,0 +1,8 @@
+{
+  "scope": "单次回复通道状态机(pending/resolved/consumed/cancelled)，严格保证至多一次交付、取消后拒收与至多一次消费。",
+  "domain": "4 种通道初始状态下调用 resolve_once，核对仅 pending 可交付、重复交付与已取消交付不破坏原值。",
+  "mutant": [
+    "if ch.state != 0 { return 1; }",
+    "if ch.state == 2 { return 1; }"
+  ]
+}
