@@ -8,20 +8,20 @@ struct Oneshot {
     value: i64 = 0,
 }
 
-fn oneshot_diagnostic(rc: i64) -> const u8[:] {
+inline fn oneshot_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "oneshot already resolved or closed"; }
     return "no value ready to consume";
 }
 
-fn resolve_once(ch: Oneshot&, val: i64) -> i64 {
+inline fn resolve_once(ch: Oneshot&, val: i64) -> i64 {
     if ch.state != 0 { return 1; }
     ch.value = val;
     ch.state = 1;
     return 0;
 }
 
-fn take_value(ch: Oneshot&, out: i64&) -> i64 {
+inline fn take_value(ch: Oneshot&, out: i64&) -> i64 {
     out = 0;
     if ch.state != 1 { return 2; }
     out = ch.value;
@@ -29,7 +29,7 @@ fn take_value(ch: Oneshot&, out: i64&) -> i64 {
     return 0;
 }
 
-fn cancel_once(ch: Oneshot&) -> i64 {
+inline fn cancel_once(ch: Oneshot&) -> i64 {
     if async_oneshot_core::is_terminal(ch.state) { return 1; }
     ch.state = 3;
     return 0;
