@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `5ea122d4b8ebc3b945d62f428d81a54a6a18f6ee`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `b783ba2f260b7aff5ced314d6e5342b963ce927b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为单次回复通道状态机(pending/resolved/consumed/cancelled)，严格保证至多一次交付、取消后拒收与至多一次消费。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 4 个，为假的有 12 个。
 - 输入边界为4 种通道初始状态下调用 resolve_once，核对仅 pending 可交付、重复交付与已取消交付不破坏原值。
