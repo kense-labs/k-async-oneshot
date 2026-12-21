@@ -3,8 +3,15 @@
 建议导入名为 `async_oneshot`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-resolve_once(input, options) -> Result
-oneshot_diagnostic(error) -> Diagnostic
+resolve_once(ch: Oneshot&, val: i64) -> i64
+take_value(ch: Oneshot&, out: i64&) -> i64
+peek_value(ch: Oneshot&, out: i64&) -> i64
+cancel_once(ch: Oneshot&) -> i64
+is_pending(ch: Oneshot&) -> bool
+is_ready(ch: Oneshot&) -> bool
+is_closed(ch: Oneshot&) -> bool
+reset(ch: Oneshot&)
+oneshot_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

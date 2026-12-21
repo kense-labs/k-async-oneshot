@@ -32,7 +32,7 @@ Import the root module in your K source file:
 import async_oneshot;
 ```
 
-See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering normal flows, error diagnostics, and isolated replay.
+See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering `resolve_once`, `take_value`, `peek_value`, `cancel_once`, `is_pending`, `is_ready`, `is_closed`, and `reset`.
 
 ## Verification & Quality Gates
 

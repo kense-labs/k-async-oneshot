@@ -2,6 +2,11 @@
 
 All notable changes to `k-async-oneshot` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `is_pending`, `is_ready`, `is_closed`, `peek_value`, and `reset` to `async_oneshot`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

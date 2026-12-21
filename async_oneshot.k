@@ -34,3 +34,19 @@ inline fn cancel_once(ch: Oneshot&) -> i64 {
     ch.state = 3;
     return 0;
 }
+
+inline fn is_pending(ch: Oneshot&) -> bool { return ch.state == 0; }
+inline fn is_ready(ch: Oneshot&) -> bool { return ch.state == 1; }
+inline fn is_closed(ch: Oneshot&) -> bool { return ch.state >= 2; }
+
+inline fn peek_value(ch: Oneshot&, out: i64&) -> i64 {
+    out = 0;
+    if ch.state != 1 { return 2; }
+    out = ch.value;
+    return 0;
+}
+
+inline fn reset(ch: Oneshot&) {
+    ch.state = 0;
+    ch.value = 0;
+}

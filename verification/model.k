@@ -22,4 +22,11 @@ fn main() {
             k += 1;
         }
     }
+    var chx = async_oneshot::Oneshot { .. };
+    var pv: i64 = 0;
+    let ex_ok = async_oneshot::is_pending(chx) && async_oneshot::resolve_once(chx, 7) == 0
+        && async_oneshot::is_ready(chx) && async_oneshot::peek_value(chx, pv) == 0 && pv == 7
+        && async_oneshot::take_value(chx, pv) == 0 && pv == 7 && async_oneshot::is_closed(chx);
+    async_oneshot::reset(chx);
+    law(k, true, ex_ok, ex_ok && async_oneshot::is_pending(chx));
 }

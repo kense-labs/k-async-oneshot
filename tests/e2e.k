@@ -24,5 +24,15 @@ fn main() {
     // 04: diagnostic coverage for empty / ok states
     assert(async_oneshot::oneshot_diagnostic(0) == "ok");
     assert(async_oneshot::oneshot_diagnostic(2) == "no value ready to consume");
+
+    // 05: state helpers, peek_value, reset
+    var ch4 = async_oneshot::Oneshot { .. };
+    assert(async_oneshot::is_pending(ch4) && !async_oneshot::is_ready(ch4) && !async_oneshot::is_closed(ch4));
+    assert(async_oneshot::peek_value(ch4, v) == 2);
+    assert(async_oneshot::resolve_once(ch4, 42) == 0 && async_oneshot::is_ready(ch4));
+    assert(async_oneshot::peek_value(ch4, v) == 0 && v == 42 && async_oneshot::is_ready(ch4));
+    assert(async_oneshot::take_value(ch4, v) == 0 && v == 42 && async_oneshot::is_closed(ch4));
+    async_oneshot::reset(ch4);
+    assert(async_oneshot::is_pending(ch4) && async_oneshot::resolve_once(ch4, 99) == 0);
     print("E2E OK");
 }
