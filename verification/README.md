@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `b783ba2f260b7aff5ced314d6e5342b963ce927b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `e35619a8074c62d99c43cd98b90cebc916125e23`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为单次回复通道状态机(pending/resolved/consumed/cancelled)，严格保证至多一次交付、取消后拒收与至多一次消费。
-- [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 4 个，为假的有 12 个。
+- [独立判据及枚举](model.k) 生成 17 个观察值，期望为真的有 5 个，为假的有 12 个。
 - 输入边界为4 种通道初始状态下调用 resolve_once，核对仅 pending 可交付、重复交付与已取消交付不破坏原值。
-- 契约文件 SHA-256 为 `de9c6535ed8bfeb465ffcb529aacc6496c09ad430c9ea3c959844acc6ec13d7b`。
+- 契约文件 SHA-256 为 `e0527fc6399293766fcb881e50b850ae2f795411e58c56fecbdc1ae34fa4c83c`。
 
 ## 结果
 
 ```text
-states: 31 generated, 16 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=15 Evaluate=15
-VERDICT: PASS
 states: 33 generated, 17 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=16 Evaluate=16
+VERDICT: PASS
+states: 35 generated, 18 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=17 Evaluate=17
 VERDICT: PASS
 ```
 
